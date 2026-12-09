@@ -1,0 +1,16 @@
+import ViewProduct from "@/components/view-product"
+import { getById } from "@/actions/individual/actions";
+
+export default async function Page({ params }: { params: { id: string } }) {
+    const id = parseInt(params.id,10);
+    const produto = await getById(id);
+    if (!produto) {
+        return <p>Produto não encontrado.</p>; // 🔹 Exibe mensagem caso o ID seja inválido.
+    }
+
+    return (
+        <div id="general-wrapper" className="flex size-full bg-[#E9E9E9] justify-center">
+            <ViewProduct produto={produto}/>
+        </div>
+    )
+}
